@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="DataSourcePerFileMappings">
+    <file url="file://$PROJECT_DIR$/sql/insert_message.sql" value="cca0fbf5-1582-4d6e-b8be-463b91be9ca4" />
+    <file url="file://$PROJECT_DIR$/sql/schema.sql" value="cca0fbf5-1582-4d6e-b8be-463b91be9ca4" />
+    <file url="file://$PROJECT_DIR$/sql/select_history.sql" value="cca0fbf5-1582-4d6e-b8be-463b91be9ca4" />
+  </component>
+</project>
