@@ -1,5 +1,6 @@
 #pragma once
 namespace sql {
+inline constexpr const char* clean_messages = R"SQL(DELETE FROM messages;)SQL";
 inline constexpr const char* insert_message = R"SQL(INSERT INTO messages (sender, body)
 VALUES (?, ?))SQL";
 inline constexpr const char* schema = R"SQL(CREATE TABLE IF NOT EXISTS messages

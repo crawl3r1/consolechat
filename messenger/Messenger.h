@@ -1,6 +1,8 @@
 #pragma once
 #include <expected>
+#include <functional>
 #include <iostream>
+#include <unordered_map>
 
 #include "DatabaseManager.h"
 
@@ -23,8 +25,9 @@ public:
 
     std::expected<void, MessageErrors> openSession();
     std::expected<void, MessageErrors> closeSession();
-    std::expected<void, MessageErrors> cleanMessages();
+    void cleanMessages();
     std::expected<void, MessageErrors> sendMessage();
+    void handleCommand();
     std::expected<void, MessageErrors> showHistory();
     static std::expected<void, MessageErrors> displayMenu();
 };
