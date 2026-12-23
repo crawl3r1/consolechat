@@ -15,7 +15,7 @@ enum class DataError {
 
 class DatabaseManager {
 private:
-    const std::string m_dbPath = "../localstorage/messenger.db";
+    const std::string m_dbPath = "../server/localstorage/messenger.db";
     SQLite::Database db;
 
 public:

@@ -11,12 +11,14 @@ find_package(unofficial-sqlite3 CONFIG REQUIRED)
 find_package(SQLiteCpp CONFIG REQUIRED)
 
 add_executable(consolechat main.cpp
-        messenger/App.cpp
-        messenger/App.h
-        messenger/Messenger.cpp
-        messenger/Messenger.h
-        messenger/DatabaseManager.cpp
-        messenger/DatabaseManager.h)
+        client/messenger/App.cpp
+        client/messenger/App.h
+        client/messenger/Messenger.cpp
+        client/messenger/Messenger.h
+        client/messenger/DatabaseManager.cpp
+        client/messenger/DatabaseManager.h
+        server/Server.h
+        server/Session.h)
 
 # ---- Embed sql/*.sql into a generated header ----
 file(GLOB SQL_FILES CONFIGURE_DEPENDS ${CMAKE_SOURCE_DIR}/sql/*.sql)

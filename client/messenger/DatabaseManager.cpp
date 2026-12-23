@@ -1,6 +1,6 @@
 #include "DatabaseManager.h"
 #include <iostream>
-#include "consolechat_sql.h"
+#include "../server/generated/consolechat_sql.h"
 
 DatabaseManager::DatabaseManager() : db(m_dbPath, SQLite::OPEN_READWRITE | SQLite::OPEN_CREATE) {
     initializeSchema().value();
