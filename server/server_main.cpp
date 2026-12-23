@@ -2,9 +2,10 @@
 #include "boost/asio/io_context.hpp"
 
 int main(int argc, char *argv[]) {
-    // Server
     boost::asio::io_context serverContext;
-    Server server(serverContext, 25000);
+    DatabaseManager db;
+    ChatService chat(db);
+    Server server(serverContext, 25000, chat);
     std::thread serverThread([&serverContext] { serverContext.run(); });
 
     serverThread.join();
