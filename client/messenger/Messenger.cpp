@@ -23,7 +23,7 @@ void Messenger::cleanMessages() {
     db.cleanMessages().value();
 }
 
-std::expected<void, MessageErrors> Messenger::sendMessage() {
+std::expected<std::string, MessageErrors> Messenger::sendMessage() {
     std::cout << "> ";
     while (std::getline(std::cin, m_message) && m_message != "/exit") {
         handleCommand();

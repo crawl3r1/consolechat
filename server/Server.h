@@ -5,12 +5,12 @@
 #include "Session.h"
 
 
-using namespace boost::asio::ip;
-using namespace boost::asio;
+using tcp = boost::asio::ip::tcp;
 
 class Server {
 public:
-    Server(io_context &ioContext, const short port) : m_acceptor(ioContext, tcp::endpoint(tcp::v4(), port)) {
+    Server(boost::asio::io_context &ioContext, const short port) : m_acceptor(
+        ioContext, tcp::endpoint(tcp::v4(), port)) {
         doAccept();
     }
 

@@ -1,6 +1,6 @@
 #pragma once
 #include <expected>
-
+#include <vector>
 #include "SQLiteCpp/Database.h"
 
 enum class DataError {
@@ -21,7 +21,8 @@ private:
 public:
     explicit DatabaseManager();
     std::expected<void, DataError> initializeSchema();
-    [[nodiscard]] std::expected<void, DataError> sendMessage(const std::string &nickname, const std::string &message) const;
+    [[nodiscard]] std::expected<void, DataError> sendMessage(const std::string &nickname,
+                                                             const std::string &message) const;
     [[nodiscard]] std::expected<void, DataError> cleanMessages() const;
-    void fetchHistory() const;
+    [[nodiscard]] std::expected<std::vector<std::string>, DataError> fetchHistory() const;
 };

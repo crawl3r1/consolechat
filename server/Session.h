@@ -29,7 +29,7 @@ private:
                                               std::cout << data << '\n';
                                               waitForRequest();
                                           } else if (ec == boost::asio::error::eof) {
-                                            std::cout << "Client disconnected\n";
+                                              std::cout << "Client disconnected\n";
                                           } else {
                                               std::cout << "error: " << ec.message() << '\n';
                                           }

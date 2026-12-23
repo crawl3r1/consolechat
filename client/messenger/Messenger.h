@@ -26,7 +26,7 @@ public:
     std::expected<void, MessageErrors> openSession();
     std::expected<void, MessageErrors> closeSession();
     void cleanMessages();
-    std::expected<void, MessageErrors> sendMessage();
+    std::expected<std::string, MessageErrors> sendMessage();
     void handleCommand();
     std::expected<void, MessageErrors> showHistory();
     static std::expected<void, MessageErrors> displayMenu();
