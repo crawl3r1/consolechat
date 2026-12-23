@@ -5,7 +5,7 @@
       <driver-ref>sqlite.xerial</driver-ref>
       <synchronize>true</synchronize>
       <jdbc-driver>org.sqlite.JDBC</jdbc-driver>
-      <jdbc-url>jdbc:sqlite:C:\dev\projects\clion\consolechat\localstorage\messenger.db</jdbc-url>
+      <jdbc-url>jdbc:sqlite:C:\dev\projects\clion\consolechat\server/storage/localstorage\messenger.db</jdbc-url>
       <working-dir>$ProjectFileDir$</working-dir>
     </data-source>
   </component>
