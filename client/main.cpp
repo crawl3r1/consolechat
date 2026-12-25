@@ -5,6 +5,11 @@
 
 int main() {
     try {
+        /*
+         *  In order to make it actually work on local server across multiple devices,
+         *  just change host field to LAN IP address of your host computer (hint: ipconfig),
+         *  that way it will become accessible from multiple devices.
+         */
         Network network("127.0.0.1", "25000");
         Messenger messenger(network);
 

@@ -12,6 +12,10 @@ using tcp = boost::asio::ip::tcp;
 
 class Server {
 public:
+    /*
+     * This right here actually binds 0.0.0.0 as the IP address of the host, thus the current LAN IP.
+     * This helps other devices in the network connect to this server and do manipulations.
+     */
     Server(boost::asio::io_context &ioContext, const short port, ChatService &chat) : m_acceptor(
             ioContext, tcp::endpoint(tcp::v4(), port)), m_chat(chat) {
         doAccept();
