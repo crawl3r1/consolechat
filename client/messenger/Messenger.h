@@ -1,9 +1,5 @@
 #pragma once
 #include <expected>
-#include <functional>
-#include <iostream>
-#include <unordered_map>
-
 #include "DatabaseManager.h"
 #include "../network/network.h"
 
@@ -20,17 +16,18 @@ private:
     std::string m_nickname;
     std::string m_message;
     DatabaseManager db;
+    std::mutex m_mutex;
+    int m_height = 25;
+    int m_row = 0;
+
+private:
+    void drawPrompt();
 
 public:
-    explicit Messenger(Network &network);
-
+    explicit Messenger();
+    ~Messenger();
     std::optional<std::string> readLine();
     void print(const std::string &message);
-
     std::expected<void, MessageErrors> openSession(Network &network);
-    void cleanMessages() const;
-    std::expected<std::string, MessageErrors> sendMessage();
-    void handleCommand();
-    std::expected<void, MessageErrors> showHistory();
-    static std::expected<void, MessageErrors> displayMenu();
+    std::expected<void, MessageErrors> displayMenu();
 };

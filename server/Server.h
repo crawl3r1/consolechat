@@ -1,7 +1,5 @@
 #pragma once
 #include <iostream>
-#include <set>
-
 #include "boost/asio/ip/tcp.hpp"
 #include "Session.h"
 #include "../client/messenger/DatabaseManager.h"

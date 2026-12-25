@@ -1,3 +1,4 @@
+#include <iostream>
 #include <thread>
 
 #include "messenger/Messenger.h"
@@ -11,7 +12,8 @@ int main() {
          *  that way it will become accessible from multiple devices.
          */
         Network network("127.0.0.1", "25000");
-        Messenger messenger(network);
+        Messenger messenger;
+        if (!messenger.openSession(network)) return 0;
 
         std::jthread receiver([&] {
             while (auto message = network.receive()) {
