@@ -15,35 +15,29 @@ struct Command {
     std::function<void(Context &)> run;
 };
 
-inline const std::map<std::string, Command> &commands() {
-    static const std::map<std::string, Command> table{
-        {
-            "/history", {
-                "show recent messages", [](Context &c) {
-                    if (auto history = c.db.fetchHistory())
-                        for (const auto &line: *history)
-                            c.client.deliver(line);
-                    else
-                        c.client.deliver("could not load history");
-                }
-            }
-        },
-    };
-
-    return table;
+inline void help(session &client, DatabaseManager &) {
+    client.deliver("/help, /history, /clean, /exit");
 }
 
-inline void dispatch(session &client, const User &user, DatabaseManager &db, const std::string &line) {
-    const auto space = line.find(' ');
-    const auto name = line.substr(0, space);
-    Context context{client, user, db, space == std::string::npos ? "" : line.substr(space + 1)};
-    if (name == "/help") {
-        for (const auto &[key, command]: commands())
-            client.deliver(key + " " + command.help);
-        client.deliver("/exit  leave the chat");
-    } else if (auto it = commands().find(name); it != commands().end()) {
-        it->second.run(context);
-    } else {
+inline void history(session &client, DatabaseManager &db) {
+    auto lines = db.fetchHistory();
+    if (!lines) return client.deliver("Could not load history!");
+    for (const auto &line: *lines) client.deliver(line);
+}
+
+inline void clean(session &client, DatabaseManager &db) {
+    client.deliver(db.cleanMessages() ? "Cleaned up history." : "Clean failed!");
+}
+
+inline void dispatch(session &client, DatabaseManager &db, const std::string &name) {
+    static const std::unordered_map<std::string, void (*)(session &, DatabaseManager &)> commands{
+        {"/help", help},
+        {"/history", history},
+        {"/clean", clean},
+    };
+
+    if (auto it = commands.find(name); it != commands.end())
+        it->second(client, db);
+    else
         client.deliver("unknown command, try /help");
-    }
 }

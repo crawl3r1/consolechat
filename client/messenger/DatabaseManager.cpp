@@ -46,8 +46,8 @@ std::expected<std::vector<std::string>, DataError> DatabaseManager::fetchHistory
         history.bind(1, 10);
         std::vector<std::string> lines;
         while (history.executeStep()) {
-            std::cout << history.getColumn(0).getString() << ": "
-                    << history.getColumn(1).getString() << "\n";
+            lines.push_back(history.getColumn(0).getString() + ": " +
+                            history.getColumn(1).getString());
         }
         return lines;
     } catch (SQLite::Exception &e) {

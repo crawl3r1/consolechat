@@ -17,7 +17,7 @@ void ChatService::handle(const std::shared_ptr<session> &from, const std::string
     if (user.nickname.empty())
         user.nickname = line;
     else if (line.starts_with('/'))
-        dispatch(*from, user, m_db, line);
+        dispatch(*from, m_db, line);
     else
         post(*from, user, line);
 }
