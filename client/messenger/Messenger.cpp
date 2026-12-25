@@ -1,12 +1,27 @@
 #include "Messenger.h"
 
-Messenger::Messenger() {
-    openSession().value();
+Messenger::Messenger(Network& network) {
+    openSession(network).value();
 }
 
-std::expected<void, MessageErrors> Messenger::openSession() {
+std::optional<std::string> Messenger::readLine() {
+    std::string line;
+    while (std::cout << "> " << std::flush && std::getline(std::cin, line)) {
+        if (line == "/exit") break;
+        if (!line.empty()) return line;
+    }
+    return std::nullopt;
+}
+
+void Messenger::print(const std::string &message) {
+    std::cout << '\r' << message << "\n> " << std::flush;
+}
+
+std::expected<void, MessageErrors> Messenger::openSession(Network& network) {
     std::cout << "Enter nickname:";
     std::getline(std::cin, m_nickname);
+    network.send(m_nickname);
+
     if (!std::cin) {
         return std::unexpected(MessageErrors::QueryFailed);
     }
@@ -16,10 +31,7 @@ std::expected<void, MessageErrors> Messenger::openSession() {
     return {};
 }
 
-std::expected<void, MessageErrors> Messenger::closeSession() {
-}
-
-void Messenger::cleanMessages() {
+void Messenger::cleanMessages() const {
     db.cleanMessages().value();
 }
 
@@ -50,7 +62,7 @@ std::expected<std::string, MessageErrors> Messenger::sendMessage() {
 void Messenger::handleCommand() {
     static const std::unordered_map<std::string, std::function<void(Messenger &)> > commands{
         {"/history", [](Messenger &self) { self.showHistory().value(); }},
-        {"/help", [](Messenger &self) { self.displayMenu().value(); }},
+        {"/help", [](Messenger &self) { displayMenu().value(); }},
         {"/clean", [](Messenger &self) { self.cleanMessages(); }}
     };
 
@@ -60,7 +72,7 @@ void Messenger::handleCommand() {
 }
 
 std::expected<void, MessageErrors> Messenger::showHistory() {
-    db.fetchHistory();
+    std::vector<std::string> result = db.fetchHistory().value();
 
     return {};
 }

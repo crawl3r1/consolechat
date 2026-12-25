@@ -5,6 +5,7 @@
 #include <unordered_map>
 
 #include "DatabaseManager.h"
+#include "../network/network.h"
 
 enum class MessageErrors {
     None,
@@ -21,11 +22,13 @@ private:
     DatabaseManager db;
 
 public:
-    explicit Messenger();
+    explicit Messenger(Network &network);
 
-    std::expected<void, MessageErrors> openSession();
-    std::expected<void, MessageErrors> closeSession();
-    void cleanMessages();
+    std::optional<std::string> readLine();
+    void print(const std::string &message);
+
+    std::expected<void, MessageErrors> openSession(Network &network);
+    void cleanMessages() const;
     std::expected<std::string, MessageErrors> sendMessage();
     void handleCommand();
     std::expected<void, MessageErrors> showHistory();
