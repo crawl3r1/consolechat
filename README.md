@@ -2,6 +2,7 @@
 
 A terminal chat application for local networks, written in C++ with Boost.Asio and SQLite.
 One server accepts multiple clients, saves every message and then delivers it to everyone connected.
+
 <img width="2559" height="764" alt="image" src="https://github.com/user-attachments/assets/88f3fbdc-e498-4b5d-882a-877cd0c0dd1c" />
 
 
